@@ -159,7 +159,7 @@ care legis.md îl primește.
 | `despre.html` | Despre date și metodologie: surse, termeni, calcule, limite, date deschise, RSS (în română și engleză) |
 | `date_deschise.py` | Scrie `date/acorduri_monitor.csv/.json`, `date/acorduri_legis.csv/.json`, `date/cautare.json` (indexul căutării), `rss.xml`, `sitemap.xml` și `date/stare.json` (data ultimei verificări, citită de registrul legis.md la deschidere); rulat de `monitor.yml`. Categoria din fișierele CSV/JSON ține cont de deciziile de mână din `date/categorii_manual.json`, ca în pagini. Doar `date/stare.json` se schimbă în fiecare zi; celelalte, când apar acte noi |
 | `robots.txt` | Indică motoarelor de căutare harta site-ului (`sitemap.xml`) |
-| `xlsx.min.js` | Biblioteca SheetJS, încărcată doar la descărcare (nu la fiecare deschidere a paginii): pentru butonul „Export” (proiectele cu filtre și coloane alese) și pentru exportul rapid IATI. Graficele și tabelele din panouri se scriu cu `xlsx-stil.js` |
+| `xlsx.min.js` | Biblioteca SheetJS, încărcată doar la descărcare (nu la fiecare deschidere a paginii): pentru exportul rapid IATI și, ca rezervă, pentru butonul „Export” (proiectele cu filtre și coloane alese), dacă `xlsx-stil.js` nu se poate încărca. Graficele și tabelele din panouri se scriu cu `xlsx-stil.js` |
 | `unelte.js` | Roata dințată de pe fiecare panou (meniu cu „Copiază ca imagine", „Descarcă Excel (.xlsx)" și „Date brute (CSV)"; construiește foaia Excel din datele pe care panoul le-a înregistrat, vezi secțiunea „Exporturile Excel"), linkul care păstrează filtrele (`?ani=…&don=…`), raportul PDF pe o pagină și indicatorul de prospețime a datelor |
 | `xlsx-stil.js` | Scriitorul de fișiere `.xlsx` (ZIP + XML, fără bibliotecă): titlu și context, antet cu filtre, formate de număr, dungi, bare în celule, scară de culoare, rând de total cu formule `SUBTOTAL`, hyperlinkuri, note și grafic Excel nativ. Scrie și fișiere cu **mai multe foi** (`foi: […]`): nume de foaie unice (cel mult 31 de caractere), linkuri de la o foaie la alta (adresa `#Numele foii`), culoare pe fila foii; graficele se numerotează pe tot fișierul. Încărcat la primul export (`unelte.js` îl cere cu aceeași versiune `?v=` ca el). Pentru tabelele late ale registrelor mai știe: coloane înghețate, benzi de grupe, culori pe etichete (formatare condițională), înălțime de rând limitată și tipărire pe mai multe pagini în lățime (vezi „Exportul Excel din registrele de acorduri”) |
 | `sectoare.js` | Panoul „Donatori → sectoare · cu proiectele fiecărui sector” din „Analize avansate”: diagrama donatori ↔ sectoare, lista proiectelor pe fiecare sector și exportul Excel cu mai multe foi (vezi secțiunea „Donatori → sectoare”). Prima parte (agregări, filtre, diagrama ca text SVG, datele pentru Excel) nu atinge pagina și se testează cu Node; a doua desenează în pagină. Încărcat din `index.html` înaintea lui `unelte.js` |
@@ -995,6 +995,18 @@ pierdea fără urmă donatorii aleși care nu se potriveau cu textul, iar „Res
 listă se vede câți sunt aleși, care, și „golește”. Previzualizarea și butonul Excel citesc aceleași filtre
 (`exportCurrentFilters`). `initExportFilters` rulează la fiecare reîncărcare a datelor; ascultătorii se pun o singură
 dată, iar anii aleși rămân și la schimbarea limbii.
+
+**Fișierul Excel** e stilizat, ca exporturile panourilor și ale registrelor (`exportSpecStilizat` în `index.html`,
+scris de `xlsx-stil.js`, pe care îl încarcă `unelte.js`): titlu, rândul de context (sursa, filtrele active, câte proiecte,
+data), antet colorat cu filtre pe coloane, înghețat împreună cu prima coloană, sume cu separator de mii, datele de început
+și de finalizare ca date adevărate, linkurile AMP / d-portal ca hyperlinkuri, „Sursă” colorată (live / arhivă), text lung pe
+cel mult trei rânduri și un rând de total (`SUBTOTAL`, se recalculează când filtrezi în Excel; fiecare rând e un proiect
+unic, deci totalul e corect). Coloanele sunt cele bifate, în aceeași ordine ca în previzualizare. Sub tabel: ce e un rând,
+cum se combină filtrele, listele întregi de donatori / beneficiari / implementatori aleși când sunt mai mult de patru (în
+context apar primii trei), nota paginii despre arhivă și live și linkul spre pagina Export. Fișierul se numește
+`proiecte-amp-AAAA-LL-ZZ.xlsx` (`activitati-iati-…` la sursa IATI; `amp-projects-…` / `iati-activities-…` în engleză). Sursa
+din context vine din `unelte.js` (`window.__sursaAmp`, `window.__sursaIati`), ca la panouri. Dacă `xlsx-stil.js` nu se
+poate încărca, se scrie vechea foaie simplă (SheetJS), cu aceleași rânduri și coloane.
 
 ## Exporturile Excel ale graficelor și tabelelor
 

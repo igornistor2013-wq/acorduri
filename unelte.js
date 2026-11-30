@@ -283,6 +283,9 @@ function sursaIati(){
   const data = (typeof IATI_FETCH_DATE !== 'undefined' && IATI_FETCH_DATE) ? IATI_FETCH_DATE : '';
   return 'IATI d-portal (d-portal.org)' + (data ? L(', date preluate la ', ', data fetched on ') + data : '');
 }
+/* și pentru fișierul de pe pagina Export (index.html), care își scrie singur foaia, ca sursa să fie spusă la fel */
+window.__sursaAmp = sursaAmp;
+window.__sursaIati = sursaIati;
 /* Valoarea unui control (listă, câmp de căutare, bifă) doar dacă s-a atins: primul element al
    listelor e „toți / toate", deci nu-l spunem. */
 function valoareControl(id){

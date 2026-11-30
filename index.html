@@ -9345,67 +9345,202 @@ function buildIatiExportRows({yearFrom, yearTo, donorSet}){
   }).map(iatiActivityToExportRow);
 }
 
-document.getElementById('exportExcelBtn').addEventListener('click', ()=>{
+/* ============================================================
+   Fișierul Excel al paginii Export — stilizat, ca exporturile panourilor (⚙) și ale registrelor
+   de acorduri: titlu, rând de context cu sursa, filtrele active, câte rânduri și data; antet colorat,
+   cu filtre pe coloane, înghețat la derulare; sume cu separator de mii (numere, nu text), date
+   adevărate, linkuri care se deschid, rând de total care se recalculează când filtrezi în Excel,
+   note sub tabel. Îl scrie xlsx-stil.js (încărcat de unelte.js la primul export). Dacă nu se poate
+   încărca, se scrie vechea foaie simplă (SheetJS), cu aceleași rânduri și coloane.
+   ============================================================ */
+const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+/* tipul coloanei după cheia ei (cheile IATI depind de limbă, de aceea ambele variante) */
+function exportTipColoana(c){
+  if(/\(EUR\)$/.test(c)) return 'e';                                    // sumă
+  if(/^(An|An început|An sfârșit|Start year|End year)$/.test(c)) return 'y';
+  if(/^(AMP ID|ID activitate IATI|IATI activity ID|Identificator IATI publicator|Publisher IATI ref)$/.test(c)) return 'i';
+  if(c === 'Data început' || c === 'Data finalizare') return 'z';        // dată adevărată (se sortează)
+  if(/^Link\b|\blink$/i.test(c) || c === 'Descriere' || c === 'Description') return 'l';   // pe un rând, nu înalță rândul
+  if(c === 'Sursă' || c === 'Stadiu' || c === 'Status') return 'c';
+  return 't';
+}
+const EXPORT_LATIMI_XLSX = { 'Denumirea proiectului (RO)': 55, 'Project Title (EN)': 55, 'Denumire': 55, 'Title': 55,
+  'Link AMP': 30, 'Link d-portal': 30, 'd-portal link': 30, 'Descriere': 50, 'Description': 50 };
+/* „1 proiect", „3 proiecte", „20 de proiecte" */
+function exportNrRo(n, unu, multe){
+  if(currentLang === 'en') return fmtNum(n) + ' ' + (n === 1 ? unu : multe);
+  if(n === 1) return '1 ' + unu;
+  const r = n % 100;
+  return fmtNum(n) + (n >= 20 && (r === 0 || r >= 20) ? ' de ' : ' ') + multe;
+}
+/* Filtrele active, pe scurt (pentru rândul de context) și întregi (pentru note, când lista e lungă). */
+function exportFiltreDescriere(isIati){
+  const en = currentLang === 'en', f = exportCurrentFilters(), scurt = [], complet = [];
+  if(f.yearFrom != null || f.yearTo != null){
+    scurt.push((en ? 'Years: ' : 'Ani: ') + (f.yearFrom != null && f.yearTo != null ? f.yearFrom + '–' + f.yearTo
+      : f.yearFrom != null ? (en ? 'from ' : 'de la ') + f.yearFrom : (en ? 'up to ' : 'până la ') + f.yearTo));
+  }
+  [['donor', en ? 'Donors' : 'Donatori', en ? 'Donors selected' : 'Donatorii aleși'],
+   ['benef', en ? 'Beneficiaries' : 'Beneficiari', en ? 'Beneficiaries selected' : 'Beneficiarii aleși'],
+   ['impl',  en ? 'Implementers' : 'Implementatori', en ? 'Implementers selected' : 'Implementatorii aleși']].forEach(([k, et, etComplet]) => {
+    if(isIati && k !== 'donor') return;
+    const alese = [...exportAlese[exportSource][k]];
+    if(!alese.length) return;
+    const etichete = new Map(exportOptiuniLista(k));
+    const nume = alese.map(v => etichete.get(v) || v);
+    if(nume.length <= 4) scurt.push(et + ': ' + nume.join(', '));
+    else {
+      scurt.push(et + ': ' + nume.slice(0, 3).join(', ') + (en ? ' and ' + (nume.length - 3) + ' more' : ' și încă ' + (nume.length - 3)));
+      complet.push(etComplet + ' (' + nume.length + '): ' + nume.join('; ') + '.');
+    }
+  });
+  return { scurt, complet, cuAni: f.yearFrom != null || f.yearTo != null,
+           cuListe: ['donor', 'benef', 'impl'].some(k => (!isIati || k === 'donor') && exportAlese[exportSource][k].size) };
+}
+function exportSpecStilizat(rows, activeCols, isIati){
+  const en = currentLang === 'en';
+  const tipuri = activeCols.map(exportTipColoana);
+  const antete = activeCols.map(colLabel);
+  const zz = v => typeof v === 'string' ? v.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/, '$1.$2.$3') : v;   // 25/03/2015 → 25.03.2015
+  const randuri = rows.map(r => activeCols.map((c, k) => {
+    const v = r[c];
+    if(v == null) return '';
+    return tipuri[k] === 'z' ? zz(v) : v;
+  }));
+  const fd = exportFiltreDescriere(isIati);
+  const sursa = isIati ? (window.__sursaIati ? window.__sursaIati() : 'IATI d-portal (d-portal.org)')
+                       : (window.__sursaAmp ? window.__sursaAmp() : 'AMP (Aid Management Platform)');
+  const ora = window.__oraGenerarii ? window.__oraGenerarii() : new Date().toLocaleString();
+  const nr = isIati ? exportNrRo(rows.length, en ? 'activity' : 'activitate', en ? 'activities' : 'activități')
+                    : exportNrRo(rows.length, en ? 'project' : 'proiect', en ? 'projects' : 'proiecte');
+  const subtitlu = [(en ? 'Source: ' : 'Sursa: ') + sursa,
+    fd.scurt.length ? (en ? 'Filters: ' : 'Filtre: ') + fd.scurt.join('; ') : (en ? 'No filters' : 'Fără filtre'),
+    nr, en ? 'amounts in EUR' : 'sume în EUR', (en ? 'Generated: ' : 'Generat: ') + ora].join(' · ');
+
+  const sume = tipuri.map((t, k) => t === 'e' && k > 0 ? k : -1).filter(k => k >= 0);   // coloana 0 poartă eticheta totalului
+  const linkuri = {};
+  tipuri.forEach((t, k) => { if(t === 'l' && /link/i.test(activeCols[k])) linkuri[k] = rand => /^https?:\/\//.test(String(rand[k])) ? String(rand[k]) : null; });
+  const latimi = {};
+  activeCols.forEach((c, k) => { if(EXPORT_LATIMI_XLSX[c]) latimi[k] = EXPORT_LATIMI_XLSX[c]; });
+  const etichete = {};
+  const kSursa = activeCols.indexOf('Sursă');
+  if(kSursa >= 0) etichete[kSursa] = [['AMP (live)', 'FF155A52', 'FFE0F2F0'], ['Arhivă', 'FF6B7284', 'FFEEF0F4'], ['Archive', 'FF6B7284', 'FFEEF0F4']];
+
+  const note = [];
+  note.push(isIati
+    ? (en ? 'One row = one IATI activity reported for the Republic of Moldova (d-portal.org).'
+          : 'Un rând = o activitate IATI raportată pentru Republica Moldova (d-portal.org).')
+    : (en ? 'One row = one AMP project: its amounts from all financial years are added up on its row, under the start year.'
+          : 'Un rând = un proiect AMP: sumele lui din toți anii financiari sunt adunate pe rândul lui, sub anul de începere.'));
+  if(fd.cuListe) note.push(en
+    ? 'Donor, beneficiary and implementer filters: a row is included if it has at least one of those selected in each list; the lists are combined (donor AND beneficiary AND implementer).'
+    : 'Filtrele de donator, beneficiar și implementator: un rând intră dacă are cel puțin unul dintre cei aleși în fiecare listă; listele se combină între ele (donator ȘI beneficiar ȘI implementator).');
+  fd.complet.forEach(t => note.push(t));
+  if(fd.cuAni && !isIati) note.push(en
+    ? 'Projects with no known year stay in the file when years are selected (column “Year” = NA).'
+    : 'Proiectele fără an cunoscut rămân în fișier și când sunt aleși anii (coloana „An" = NA).');
+  if(!isIati){
+    const pn = document.getElementById('exportNoteText');
+    const t = pn ? pn.textContent.replace(/\s+/g, ' ').trim() : '';
+    if(t) note.push(t.charAt(0).toUpperCase() + t.slice(1));
+  }
+  if(sume.length) note.push(en
+    ? 'The total at the bottom adds up only the visible rows and is recalculated when you filter in Excel.'
+    : 'Totalul de jos adună doar rândurile vizibile și se recalculează când filtrezi în Excel.');
+  note.push({ t: en ? 'Open the Export page ↗' : 'Deschide pagina Export ↗', u: location.origin + location.pathname + '#export' });
+
+  return {
+    limba: en ? 'en' : 'ro',
+    foaie: isIati ? (en ? 'IATI activities' : 'Activități IATI') : (en ? 'AMP projects' : 'Proiecte AMP'),
+    titlu: isIati ? (en ? 'IATI activities for the Republic of Moldova' : 'Activitățile IATI pentru Republica Moldova')
+                  : (en ? 'External assistance projects for the Republic of Moldova (AMP)' : 'Proiectele de asistență externă pentru Republica Moldova (AMP)'),
+    subtitlu, antete, tipuri: tipuri.join(''), randuri,
+    total: sume.length ? { eticheta: en ? 'Total (visible rows)' : 'Total (rândurile vizibile)', suma: sume } : null,
+    latimi, linkuri, etichete, note,
+    inghetaColoane: activeCols.length > 4 ? 1 : 0, maxLinii: 3, paginiLatime: 'auto', culoareFila: 'FF1E4B8C',
+    subsol: (location.host || 'nistor.vivi.md') + location.pathname, autor: location.host || 'nistor.vivi.md'
+  };
+}
+/* Rezerva: foaia simplă de dinainte (SheetJS), cu aceleași rânduri și coloane. */
+async function exportFoaieSimpla(rows, activeCols, allCols, isIati){
+  const XL = await incarcaXLSX();
+  const en = currentLang === 'en';
+  const trimmedRows = rows.map(r => {
+    const o = {};
+    activeCols.forEach(c => { o[colLabel(c)] = r[c]; });
+    return o;
+  });
+  const ws = xlsxLegaturi(XL.utils.json_to_sheet(trimmedRows));
+  const fullColWidths = isIati
+    ? [{wch:34},{wch:60},{wch:30},{wch:22},{wch:24},{wch:16},{wch:40},{wch:10},{wch:10},{wch:18},{wch:18},{wch:60},{wch:46}]
+    : [{wch:18},{wch:8},{wch:55},{wch:55},{wch:32},{wch:32},{wch:14},{wch:14},{wch:28},{wch:24},{wch:24},{wch:32},{wch:32},{wch:22},{wch:18},{wch:18}];
+  // lățimile predefinite corespund coloanelor complete, în ordine — le filtrăm
+  // la fel cum am filtrat coloanele, ca să rămână aliniate corect
+  ws['!cols'] = activeCols.map(c => fullColWidths[allCols.indexOf(c)] || {wch:20});
+  const wb = XL.utils.book_new();
+  XL.utils.book_append_sheet(wb, ws, isIati ? 'IATI Moldova' : (en ? 'All projects' : 'Toate proiectele'));
+  return new Blob([XL.write(wb, {type:'array', bookType:'xlsx'})], {type: XLSX_MIME});
+}
+function exportDescarcaBlob(blob, nume){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = nume;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+document.getElementById('exportExcelBtn').addEventListener('click', async ()=>{
+  const btn = document.getElementById('exportExcelBtn');
   const status = document.getElementById('exportStatus');
   const en = currentLang === 'en';
+  if(btn.disabled) return;
+  // aceleași filtre ca previzualizarea (an, donator, beneficiar, implementator)
+  const filtre = exportCurrentFilters();
+  const isIati = exportSource === 'iati';
+  if(isIati && !IATI_ACTIVITIES.length){
+    status.textContent = en ? 'IATI data is not loaded yet.' : 'Datele IATI nu sunt încă încărcate.';
+    return;
+  }
+  const rows = isIati ? buildIatiExportRows(filtre) : buildExportRows(filtre);
+  if(rows.length===0){
+    status.textContent = en ? 'No records match these filters.' : 'Nicio înregistrare nu corespunde acestor filtre.';
+    return;
+  }
+  // exportul respectă exact coloanele bifate în panoul „Coloane" de mai sus —
+  // altfel fișierul descărcat n-ar corespunde cu ce arată previzualizarea
+  const allCols = Object.keys(rows[0]);
+  const sel = exportSelectedCols[exportSource];
+  // selecție goală = „Niciuna": nu descărcăm tot pe ascuns, cerem o coloană
+  const activeCols = sel ? allCols.filter(c => sel.has(c)) : allCols;
+  if(!activeCols.length){
+    status.textContent = en ? 'Select at least one column first.' : 'Alege cel puțin o coloană mai întâi.';
+    return;
+  }
+  const d = new Date(), p2 = n => String(n).padStart(2, '0');
+  const nume = (isIati ? (en ? 'iati-activities' : 'activitati-iati') : (en ? 'amp-projects' : 'proiecte-amp')) +
+    '-' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + '.xlsx';
+  btn.disabled = true;                 // un al doilea clic cât se scrie fișierul ar descărca două copii
   status.textContent = '...';
-  incarcaXLSX().then(()=>{
+  try{
+    let blob = null;
     try{
-      // aceleași filtre ca previzualizarea (an, donator, beneficiar, implementator)
-      const filtre = exportCurrentFilters();
-
-      const isIati = exportSource === 'iati';
-      if(isIati && !IATI_ACTIVITIES.length){
-        status.textContent = en ? 'IATI data is not loaded yet.' : 'Datele IATI nu sunt încă încărcate.';
-        return;
-      }
-      const rows = isIati
-        ? buildIatiExportRows(filtre)
-        : buildExportRows(filtre);
-      if(rows.length===0){
-        status.textContent = en ? 'No records match these filters.' : 'Nicio înregistrare nu corespunde acestor filtre.';
-        return;
-      }
-      // exportul respectă exact coloanele bifate în panoul „Coloane" de mai sus —
-      // altfel fișierul descărcat n-ar corespunde cu ce arată previzualizarea
-      const allCols = Object.keys(rows[0]);
-      const sel = exportSelectedCols[exportSource];
-      // selecție goală = „Niciuna": nu descărcăm tot pe ascuns, cerem o coloană
-      const activeCols = sel ? allCols.filter(c => sel.has(c)) : allCols;
-      if(!activeCols.length){
-        status.textContent = en ? 'Select at least one column first.' : 'Alege cel puțin o coloană mai întâi.';
-        return;
-      }
-      const trimmedRows = rows.map(r => {
-        const o = {};
-        activeCols.forEach(c => { o[colLabel(c)] = r[c]; });
-        return o;
-      });
-      const ws = xlsxLegaturi(XLSX.utils.json_to_sheet(trimmedRows));
-      const fullColWidths = isIati
-        ? [{wch:34},{wch:60},{wch:30},{wch:22},{wch:24},{wch:16},{wch:40},{wch:10},{wch:10},{wch:18},{wch:18},{wch:60},{wch:46}]
-        : [{wch:18},{wch:8},{wch:55},{wch:55},{wch:32},{wch:32},{wch:14},{wch:14},{wch:28},{wch:24},{wch:24},{wch:32},{wch:32},{wch:22},{wch:18},{wch:18}];
-      // lățimile predefinite corespund coloanelor complete, în ordine — le filtrăm
-      // la fel cum am filtrat coloanele, ca să rămână aliniate corect
-      ws['!cols'] = activeCols.map(c => fullColWidths[allCols.indexOf(c)] || {wch:20});
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, isIati ? 'IATI Moldova' : (en ? 'All projects' : 'Toate proiectele'));
-      const buf = XLSX.write(wb, {type:'array', bookType:'xlsx'});
-      const blob = new Blob([buf], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = isIati ? 'iati_moldova.xlsx' : 'toate_proiectele.xlsx';
-      document.body.appendChild(a); a.click(); a.remove();
-      URL.revokeObjectURL(url);
-      status.textContent = '✓ ' + rows.length + (en
-        ? (isIati ? ' activities downloaded' : ' projects downloaded')
-        : (isIati ? ' activități descărcate' : ' proiecte descărcate'));
+      if(!window.__incarcaXlsxStil) throw new Error('unelte.js nu e încărcat');
+      const X = await window.__incarcaXlsxStil();
+      blob = await X.construieste(exportSpecStilizat(rows, activeCols, isIati));
     }catch(e){
-      status.textContent = (en ? 'Error: ' : 'Eroare: ') + e.message;
-      console.error(e);
+      console.warn('Exportul stilizat nu e disponibil, scriu foaia simplă:', e);
+      blob = await exportFoaieSimpla(rows, activeCols, allCols, isIati);
     }
-  }).catch(e=>{ console.warn(e); status.textContent = (currentLang==='en'?'The Excel library could not be loaded: ':'Biblioteca Excel nu s-a putut încărca: ') + e.message; });
+    exportDescarcaBlob(blob, nume);
+    status.textContent = '✓ ' + rows.length + (en
+      ? (isIati ? ' activities downloaded' : ' projects downloaded')
+      : (isIati ? ' activități descărcate' : ' proiecte descărcate'));
+  }catch(e){
+    status.textContent = (en ? 'Error: ' : 'Eroare: ') + e.message;
+    console.error(e);
+  }finally{
+    btn.disabled = false;
+  }
 });
 
 document.querySelectorAll('#exportSourceTabs .exp-src').forEach(b => {
@@ -10361,7 +10496,7 @@ loadLiveData();
      versiunea veche din memoria cache (GitHub Pages o păstrează până la 10 minute) -->
 <script src="legatura-amp.js?v=2026-10-07"></script>
 <script src="sectoare.js?v=2026-10-13"></script>
-<script src="unelte.js?v=2026-10-14"></script>
+<script src="unelte.js?v=2026-11-30"></script>
 
 </body>
 </html>
