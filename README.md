@@ -981,6 +981,21 @@ De citit cu grijă:
   și contribuția, iar testul care numără etichetele „sursă oficială” ale fișei le numără doar pe cele trei ale câmpurilor
   din fișierul de surse (descrierea, începutul, finalizarea).
 
+## Pagina Export — filtrele (noiembrie 2026)
+
+Proiectele AMP se pot filtra după ani, **donator**, **beneficiar** și **implementator**. Fiecare listă are căutarea
+ei (fără diacritice și după inițiale: „PNUD”, „BERD”, „OIM”, „UNDP”); gol = toți. În aceeași listă ajunge unul dintre
+cei aleși, iar listele se combină între ele (donator ȘI beneficiar ȘI implementator). Beneficiarii sunt cei din AMP,
+fără înlocuitorii pe care tabloul principal îi pune proiectelor fără beneficiar („X (implementator)”, „Nespecificat”);
+implementatorii sunt ținuți ca listă în `implementatori` (șirul `implementatoare` nu se poate despărți înapoi: un nume
+din arhivă conține chiar „ / ”). IATI nu are aceste câmpuri, deci la sursa IATI casetele lor se ascund.
+
+Ce ai ales stă în `exportAlese` (pe sursă și pe listă), nu în `<select>`: înainte, căutarea rescria opțiunile și
+pierdea fără urmă donatorii aleși care nu se potriveau cu textul, iar „Resetează filtrele” nu-i golea. Sub fiecare
+listă se vede câți sunt aleși, care, și „golește”. Previzualizarea și butonul Excel citesc aceleași filtre
+(`exportCurrentFilters`). `initExportFilters` rulează la fiecare reîncărcare a datelor; ascultătorii se pun o singură
+dată, iar anii aleși rămân și la schimbarea limbii.
+
 ## Exporturile Excel ale graficelor și tabelelor
 
 Fiecare panou cu roată dințată (⚙) are în meniu trei acțiuni: **Copiază ca imagine**, **Descarcă Excel (.xlsx)**

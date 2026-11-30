@@ -529,23 +529,35 @@
      selector legat de ID-ul lor specific). Fără el, prima literă a fiecărei
      etichete se lipea de marginea panoului. */
   #dpPublisherBody,#dpStatusBody,#dpYearChartBody,#dpSectorBody{padding:14px 16px;min-height:120px;box-sizing:border-box;}
-  /* ---------- caseta de selecție multiplă a donatorilor (export) — arăta ca un
-     element HTML brut, fără nimic din restul stilului dashboard-ului ---------- */
-  #exportDonorSelect{
+  /* ---------- casetele de selecție multiplă din export (donator, beneficiar,
+     implementator) — arătau ca un element HTML brut, fără nimic din restul
+     stilului dashboard-ului ---------- */
+  .exp-liste{flex:1 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;}
+  .exp-lista{min-width:0;}
+  .exp-lista label{display:block;font-size:11.5px;color:var(--ink-dim);margin-bottom:4px;}
+  .exp-lista input[type="text"]{width:100%;padding:6px 8px;border:1px solid var(--line-strong);border-radius:6px;font-size:12.5px;margin-bottom:4px;box-sizing:border-box;}
+  .exp-multi{
+    width:100%; padding:4px; border:1px solid var(--line-strong); border-radius:6px; font-size:12px; box-sizing:border-box;
     font-family:inherit; background:var(--panel); color:var(--ink);
     transition:border-color .15s ease, box-shadow .15s ease;
   }
-  #exportDonorSelect option{
-    padding:6px 8px; border-radius:4px;
+  .exp-multi option{
+    padding:6px 8px; border-radius:4px; overflow:hidden; text-overflow:ellipsis;
   }
-  #exportDonorSelect:focus{
+  .exp-multi:focus{
     outline:none; border-color:var(--navy);
     box-shadow:0 0 0 3px rgba(34,64,107,.15);
   }
-  #exportDonorSelect option:checked{
+  .exp-multi option:checked{
     background:linear-gradient(0deg,var(--blue-bg),var(--blue-bg));
     color:var(--navy); font-weight:600;
   }
+  /* rândul de sub fiecare casetă: câte sunt alese, care, și „golește" */
+  .exp-sel-info{display:flex;align-items:center;gap:6px;min-height:17px;margin-top:4px;font-size:11px;color:var(--ink-dim);white-space:nowrap;overflow:hidden;}
+  .exp-sel-info b{color:var(--navy);font-weight:700;}
+  .exp-sel-info .nume{overflow:hidden;text-overflow:ellipsis;min-width:0;}
+  .exp-sel-info button{background:none;border:none;padding:0;font:inherit;color:var(--navy);text-decoration:underline;cursor:pointer;flex:none;}
+  .exp-sel-info .hint{font-style:italic;}
 
   /* --- Sector & beneficiary panels: dark "arrivals board" style --- */
   #sectorPanel,#beneficiaryPanel{background:var(--dk-panel);border-color:var(--dk-line-strong);}
@@ -1496,10 +1508,25 @@
         <label style="display:block;font-size:11.5px;color:var(--ink-dim);margin-bottom:4px;" data-i18n="exportYearToLbl">Până la anul</label>
         <select id="exportYearTo" style="padding:6px 8px;border:1px solid var(--line-strong);border-radius:6px;font-size:12.5px;"></select>
       </div>
-      <div style="min-width:220px;">
-        <label style="display:block;font-size:11.5px;color:var(--ink-dim);margin-bottom:4px;" data-i18n="exportDonorLbl">Donator (gol = toți)</label>
-        <input type="text" id="exportDonorSearch" placeholder="Caută donator..." data-i18n-placeholder="exportDonorSearchPh" style="width:100%;padding:6px 8px;border:1px solid var(--line-strong);border-radius:6px;font-size:12.5px;margin-bottom:4px;box-sizing:border-box;"/>
-        <select id="exportDonorSelect" multiple size="5" style="width:100%;padding:4px;border:1px solid var(--line-strong);border-radius:6px;font-size:12px;box-sizing:border-box;"></select>
+      <div class="exp-liste">
+        <div class="exp-lista" id="exportDonorBox">
+          <label data-i18n="exportDonorLbl">Donator (gol = toți)</label>
+          <input type="text" id="exportDonorSearch" placeholder="Caută donator..." data-i18n-placeholder="exportDonorSearchPh"/>
+          <select id="exportDonorSelect" class="exp-multi" multiple size="5"></select>
+          <div class="exp-sel-info" id="exportDonorInfo" aria-live="polite"></div>
+        </div>
+        <div class="exp-lista" id="exportBenefBox">
+          <label data-i18n="exportBenefLbl">Beneficiar (gol = toți)</label>
+          <input type="text" id="exportBenefSearch" placeholder="Caută beneficiar..." data-i18n-placeholder="exportBenefSearchPh"/>
+          <select id="exportBenefSelect" class="exp-multi" multiple size="5"></select>
+          <div class="exp-sel-info" id="exportBenefInfo" aria-live="polite"></div>
+        </div>
+        <div class="exp-lista" id="exportImplBox">
+          <label data-i18n="exportImplLbl">Implementator (gol = toți)</label>
+          <input type="text" id="exportImplSearch" placeholder="Caută implementator..." data-i18n-placeholder="exportImplSearchPh"/>
+          <select id="exportImplSelect" class="exp-multi" multiple size="5"></select>
+          <div class="exp-sel-info" id="exportImplInfo" aria-live="polite"></div>
+        </div>
       </div>
       <button id="exportClearFiltersBtn" style="background:var(--panel);color:var(--navy);border:1px solid var(--line-strong);border-radius:6px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;" data-i18n="exportClearBtn">Resetează filtrele</button>
     </div>
@@ -3754,6 +3781,10 @@ const ETICHETE_CONTROALE = {
   exportYearTo: ['Până la anul', 'To year'],
   exportDonorSearch: ['Caută donator', 'Search donor'],
   exportDonorSelect: ['Donatori de exportat', 'Donors to export'],
+  exportBenefSearch: ['Caută beneficiar', 'Search beneficiary'],
+  exportBenefSelect: ['Beneficiari de exportat', 'Beneficiaries to export'],
+  exportImplSearch: ['Caută implementator', 'Search implementer'],
+  exportImplSelect: ['Implementatori de exportat', 'Implementers to export'],
   iatiThreshold: ['Prag de potrivire', 'Match threshold'],
   iatiSearchInput: ['Caută proiect după denumire sau AMP ID', 'Search project by name or AMP ID'],
   dpDonorSearch: ['Caută donator', 'Search donor'],
@@ -4754,6 +4785,11 @@ function buildProject(rec){
     denumire: rec.t || '(fără denumire)',
     sectoare,
     implementatoare: implStr,
+    // pentru filtrele din Export: implementatorii ca listă (șirul de mai sus nu se poate despărți
+    // înapoi: „Kauno kolegija / Universitatea de Științe Aplicate KK/" conține chiar „ / ") și doar
+    // beneficiarii din sursă, fără înlocuitorii „X (implementator)" / „Nespecificat" de mai sus
+    implementatori: (rec.impl || []).slice(),
+    beneficiariSursa: rec.b.slice(),
     beneficiari,
     tari,
     snd: (rec.snd || []).join('; '),
@@ -8861,12 +8897,17 @@ function buildExportRows(filters){
   filters = filters || {};
   const yearFrom = filters.yearFrom, yearTo = filters.yearTo;
   const donorSet = filters.donorSet; // Set or null (null/empty = all donors)
+  // la fel beneficiarii și implementatorii: gol = toți; în cadrul unei liste ajunge unul
+  // dintre cei aleși, iar listele se combină între ele (donator ȘI beneficiar ȘI implementator)
+  const benefSet = filters.benefSet, implSet = filters.implSet;
   const toaLookup = window.TYPE_OF_ASSISTANCE_LOOKUP || {};
   const regionLookup = window.REGION_LOOKUP_EXPORT || {};
   return PROJECTS.filter(p=>{
     if(yearFrom!=null && p.an!=='NA' && p.an < yearFrom) return false;
     if(yearTo!=null && p.an!=='NA' && p.an > yearTo) return false;
     if(donorSet && donorSet.size>0 && !p.donatori.some(d=>donorSet.has(d))) return false;
+    if(benefSet && benefSet.size>0 && !(p.beneficiariSursa||[]).some(b=>benefSet.has(b))) return false;
+    if(implSet && implSet.size>0 && !(p.implementatori||[]).some(i=>implSet.has(i))) return false;
     return true;
   }).map(p=>{
     const dates = (p.id && REAL_DATES_LOOKUP[p.id]) || {};
@@ -8910,13 +8951,127 @@ function buildExportRows(filters){
    la initExportFilters(), care rulează imediat. */
 var exportSource = 'amp';
 
-/* Anii și donatorii din caseta de export depind de sursa aleasă (AMP sau IATI),
+/* ---------- Filtrele cu listă: donator, beneficiar, implementator ----------
+   Ce ai ales stă în seturile de mai jos, nu în <select>. Înainte, lista de donatori
+   ținea selecția doar în opțiunile afișate: căutarea rescria opțiunile, iar donatorii
+   aleși care nu se potriveau cu textul căutat se pierdeau fără să se vadă (cu ~1.000
+   de beneficiari și ~1.100 de implementatori, căutarea e felul obișnuit de a alege).
+   Seturile sunt separate pe sursă, fiindcă AMP și IATI numesc donatorii diferit.
+   Beneficiarii și implementatorii există doar în AMP: la IATI casetele lor se ascund.
+   `var`, nu `let`/`const`: initExportFilters() rulează imediat mai jos. */
+var EXPORT_LISTE = [
+  { k: 'donor', sel: 'exportDonorSelect', cauta: 'exportDonorSearch', info: 'exportDonorInfo', box: 'exportDonorBox' },
+  { k: 'benef', sel: 'exportBenefSelect', cauta: 'exportBenefSearch', info: 'exportBenefInfo', box: 'exportBenefBox', doarAmp: true },
+  { k: 'impl',  sel: 'exportImplSelect',  cauta: 'exportImplSearch',  info: 'exportImplInfo',  box: 'exportImplBox',  doarAmp: true }
+];
+var exportAlese = {
+  amp:  { donor: new Set(), benef: new Set(), impl: new Set() },
+  iati: { donor: new Set(), benef: new Set(), impl: new Set() }
+};
+var __exportOrgListe = null;        // beneficiarii și implementatorii, ordonați; refăcuți când se schimbă datele
+var __exportFiltreLegate = false;   // ascultătorii se pun o singură dată (initExportFilters rulează la fiecare reîncărcare a datelor)
+
+/* Implementatorii nu aveau etichetă EN. Mulți sunt și beneficiari sau donatori
+   (PNUD, OIM, ministerele), deci folosim aceleași dicționare, apoi traducerea de rezervă. */
+function implementerLabel(roName){
+  if(currentLang !== 'en') return roName;
+  const hit = enLookup(BENEFICIARY_BILINGUAL_EN, roName) || enLookup(DONOR_BILINGUAL_EN, roName) || orgLabelFallbackEn(roName);
+  return enOrgCase(String(hit));
+}
+/* „1 selectat", „3 selectați", „20 de selectați" (de la 20 în sus, cu excepția lui 101–119, 201–219…) */
+function exportNrSelectati(n){
+  if(currentLang === 'en') return n + ' selected';
+  if(n === 1) return '1 selectat';
+  const r = n % 100;
+  return n + (n >= 20 && (r === 0 || r >= 20) ? ' de' : '') + ' selectați';
+}
+/* Beneficiarii și implementatorii din toate proiectele, ca donatorii: întâi cei cu
+   debursări mai mari, apoi după angajamente, apoi alfabetic. */
+function exportOrgListe(){
+  if(__exportOrgListe) return __exportOrgListe;
+  const agg = { benef: new Map(), impl: new Map() };
+  const adauga = (m, n, p) => {
+    if(!n) return;
+    const o = m.get(n) || { deb: 0, ang: 0 };
+    o.deb += p.deb || 0; o.ang += p.ang || 0;
+    m.set(n, o);
+  };
+  PROJECTS.forEach(p => {
+    new Set(p.beneficiariSursa || []).forEach(n => adauga(agg.benef, n, p));
+    new Set(p.implementatori || []).forEach(n => adauga(agg.impl, n, p));
+  });
+  const ordonat = m => [...m.keys()].sort((a, b) =>
+    (m.get(b).deb - m.get(a).deb) || (m.get(b).ang - m.get(a).ang) || a.localeCompare(b, 'ro'));
+  __exportOrgListe = { benef: ordonat(agg.benef), impl: ordonat(agg.impl) };
+  return __exportOrgListe;
+}
+/* Opțiunile unei liste pentru sursa curentă: [[valoare, etichetă afișată], …] */
+function exportOptiuniLista(k){
+  const iati = exportSource === 'iati';
+  if(k === 'donor'){
+    if(iati) return [...new Set(IATI_ACTIVITIES.map(a => a.reporting).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, 'ro')).map(n => [n, n]);
+    return DONORS.map(d => [d, donorLabel(d)]);
+  }
+  if(iati) return [];
+  return exportOrgListe()[k].map(n => [n, k === 'benef' ? beneficiaryLabel(n) : implementerLabel(n)]);
+}
+function exportInfoLista(L){
+  const el = document.getElementById(L.info);
+  if(!el) return;
+  const en = currentLang === 'en';
+  const alese = [...exportAlese[exportSource][L.k]];
+  if(!alese.length){
+    el.innerHTML = `<span class="hint">${en ? 'Ctrl+click to pick several' : 'Ctrl+clic pentru mai mulți'}</span>`;
+    return;
+  }
+  const etichete = new Map(exportOptiuniLista(L.k));
+  const nume = alese.map(v => etichete.get(v) || v).join('; ');
+  el.innerHTML = `<b>${exportNrSelectati(alese.length)}</b>` +
+    `<button type="button" data-goleste="1">${en ? 'clear' : 'golește'}</button>` +
+    `<span class="nume" title="${esc(nume)}">${esc(nume)}</span>`;
+}
+/* Inițialele unei denumiri, fără cuvintele de legătură: „Programul Națiunilor Unite pentru
+   Dezvoltare" → „pnud", „Banca Europeană pentru Reconstrucție și Dezvoltare" → „berd",
+   „United Nations Development Programme" → „undp". AMP scrie denumirile întregi, iar
+   căutarea „PNUD" nu găsea nimic. */
+var EXPORT_LEGATURI = new Set(['de','din','si','pentru','al','ale','ai','a','cu','la','in','pe','privind','of','the','and','for','on','to']);
+var __exportInitiale = new Map();
+function exportInitiale(nume){
+  let r = __exportInitiale.get(nume);
+  if(r === undefined){
+    r = foldOrg(nume).split(/[^a-z0-9]+/).filter(w => w && /^[a-z]/.test(w) && !EXPORT_LEGATURI.has(w)).map(w => w[0]).join('');
+    __exportInitiale.set(nume, r);
+  }
+  return r;
+}
+/* Caseta unei liste: opțiunile care se potrivesc cu textul căutat (fără diacritice,
+   în eticheta afișată sau în denumirea românească, ori după inițiale), cu cele alese bifate. */
+function exportRandeazaLista(L){
+  const selEl = document.getElementById(L.sel);
+  if(!selEl) return;
+  const box = document.getElementById(L.box);
+  const ascuns = !!(L.doarAmp && exportSource === 'iati');
+  if(box) box.style.display = ascuns ? 'none' : '';
+  if(ascuns) return;
+  const cautaEl = document.getElementById(L.cauta);
+  const q = foldOrg(cautaEl ? cautaEl.value : '');
+  const sigla = q.length >= 2 && !/[^a-z0-9]/.test(q);
+  const alese = exportAlese[exportSource][L.k];
+  const opt = exportOptiuniLista(L.k).filter(([v, lab]) => !q || foldOrg(lab).includes(q) || foldOrg(v).includes(q) ||
+    (sigla && (exportInitiale(v) === q || exportInitiale(lab) === q)));
+  selEl.innerHTML = opt.length
+    ? opt.map(([v, lab]) =>
+        `<option value="${esc(v)}" title="${esc(lab)}"${alese.has(v) ? ' selected' : ''}>${esc(lab)}</option>`).join('')
+    : (q ? `<option value="" disabled>${currentLang === 'en' ? '— nothing found —' : '— nimic găsit —'}</option>` : '');
+  exportInfoLista(L);
+}
+
+/* Anii și listele din caseta de export depind de sursa aleasă (AMP sau IATI),
    ca filtrele să nu ofere niciodată valori care nu există în sursa curentă. */
 function exportRefreshFilterOptions(preserve){
   const yfEl = document.getElementById('exportYearFrom'), ytEl = document.getElementById('exportYearTo');
-  const donorSel = document.getElementById('exportDonorSelect');
-  const donorSearch = document.getElementById('exportDonorSearch');
-  if(!yfEl || !donorSel) return;
+  if(!yfEl || !ytEl) return;
   const iati = exportSource === 'iati';
 
   const years = iati
@@ -8927,32 +9082,46 @@ function exportRefreshFilterOptions(preserve){
   yfEl.innerHTML = yearOpts; ytEl.innerHTML = yearOpts;
   if(preserve){ yfEl.value = keepFrom; ytEl.value = keepTo; }
 
-  const q = ((donorSearch||{}).value || '').toLowerCase();
-  const selected = new Set([...donorSel.selectedOptions].map(o=>o.value));
-  if(iati){
-    const list = [...new Set(IATI_ACTIVITIES.map(a => a.reporting).filter(Boolean))]
-      .filter(n => !q || n.toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b,'ro'));
-    donorSel.innerHTML = list.map(n=>`<option value="${esc(n)}" ${selected.has(n)?'selected':''}>${esc(n)}</option>`).join('');
-  } else {
-    const list = DONORS.filter(d => !q || donorLabel(d).toLowerCase().includes(q));
-    donorSel.innerHTML = list.map(d=>`<option value="${esc(d)}" ${selected.has(d)?'selected':''}>${esc(donorLabel(d))}</option>`).join('');
-  }
+  EXPORT_LISTE.forEach(exportRandeazaLista);
 }
 
+/* Rulează la deschiderea paginii și după fiecare reconstruire a datelor (de ex. când
+   sosesc cele live). Înainte punea de fiecare dată încă un rând de ascultători și
+   golea anii aleși; acum îi pune o singură dată și păstrează filtrele. */
 function initExportFilters(){
-  const donorSearch = document.getElementById('exportDonorSearch');
+  __exportOrgListe = null;   // datele s-au schimbat: listele de beneficiari/implementatori se refac
   const clearBtn = document.getElementById('exportClearFiltersBtn');
   const yfEl = document.getElementById('exportYearFrom'), ytEl = document.getElementById('exportYearTo');
-  const donorSel = document.getElementById('exportDonorSelect');
-  if(!donorSearch) return;
-  exportRefreshFilterOptions(false);
-  const refreshAll = () => { exportRefreshFilterOptions(true); exportRenderPreview(); };
-  donorSearch.addEventListener('input', refreshAll);
-  if(donorSel) donorSel.addEventListener('change', exportRenderPreview);
-  if(yfEl) yfEl.addEventListener('change', exportRenderPreview);
-  if(ytEl) ytEl.addEventListener('change', exportRenderPreview);
+  if(!yfEl || !ytEl) return;
+  exportRefreshFilterOptions(__exportFiltreLegate);
+  if(__exportFiltreLegate) return;
+  __exportFiltreLegate = true;
+
+  EXPORT_LISTE.forEach(L => {
+    const selEl = document.getElementById(L.sel), cautaEl = document.getElementById(L.cauta), infoEl = document.getElementById(L.info);
+    if(!selEl) return;
+    if(cautaEl) cautaEl.addEventListener('input', () => exportRandeazaLista(L));
+    selEl.addEventListener('change', () => {
+      // doar opțiunile afișate își schimbă starea; cele ascunse de căutare rămân cum erau
+      const alese = exportAlese[exportSource][L.k];
+      [...selEl.options].forEach(o => { if(o.selected) alese.add(o.value); else alese.delete(o.value); });
+      exportInfoLista(L);
+      exportRenderPreview();
+    });
+    if(infoEl) infoEl.addEventListener('click', e => {
+      if(!e.target.closest('[data-goleste]')) return;
+      exportAlese[exportSource][L.k].clear();
+      exportRandeazaLista(L);
+      exportRenderPreview();
+    });
+  });
+  yfEl.addEventListener('change', exportRenderPreview);
+  ytEl.addEventListener('change', exportRenderPreview);
   if(clearBtn) clearBtn.addEventListener('click', ()=>{
-    yfEl.value = ''; ytEl.value = ''; donorSearch.value = '';
+    yfEl.value = ''; ytEl.value = '';
+    EXPORT_LISTE.forEach(L => { const c = document.getElementById(L.cauta); if(c) c.value = ''; });
+    // „Resetează" golea căutarea, dar donatorii aleși rămâneau aleși
+    Object.values(exportAlese).forEach(s => Object.values(s).forEach(set => set.clear()));
     exportRefreshFilterOptions(false);
     exportRenderPreview();
   });
@@ -8969,11 +9138,14 @@ const exportSelectedCols = { amp: null, iati: null };   // null = încă neiniț
 
 function exportCurrentFilters(){
   const yfEl = document.getElementById('exportYearFrom'), ytEl = document.getElementById('exportYearTo');
-  const donorSel = document.getElementById('exportDonorSelect');
+  const alese = exportAlese[exportSource];
+  const iati = exportSource === 'iati';
   return {
     yearFrom: yfEl && yfEl.value ? Number(yfEl.value) : null,
     yearTo:   ytEl && ytEl.value ? Number(ytEl.value) : null,
-    donorSet: donorSel ? new Set([...donorSel.selectedOptions].map(o=>o.value)) : new Set()
+    donorSet: new Set(alese.donor),
+    benefSet: iati ? new Set() : new Set(alese.benef),   // IATI nu are beneficiari/implementatori
+    implSet:  iati ? new Set() : new Set(alese.impl)
   };
 }
 function exportCurrentRows(){
@@ -9121,6 +9293,8 @@ exportSetSource = function(src){
    cele două surse nu descriu aceleași câmpuri.
    ============================================================ */
 function exportSetSource(src){
+  // la schimbarea limbii se cheamă cu aceeași sursă: anii aleși rămân (înainte se goleau)
+  const aceeasiSursa = exportSource === src;
   exportSource = src;
   document.querySelectorAll('#exportSourceTabs .exp-src').forEach(b => {
     const on = b.dataset.src === src;
@@ -9132,7 +9306,7 @@ function exportSetSource(src){
   if(note) note.innerHTML = t(src === 'iati' ? 'exportSrcNoteIati' : 'exportSrcNoteAmp');
   const btnLbl = document.querySelector('#exportExcelBtn span');
   if(btnLbl) btnLbl.innerHTML = t(src === 'iati' ? 'exportExcelBtnIati' : 'exportExcelBtn');
-  exportRefreshFilterOptions(false);
+  exportRefreshFilterOptions(aceeasiSursa);
   const st = document.getElementById('exportStatus'); if(st) st.textContent = '';
 }
 
@@ -9177,11 +9351,8 @@ document.getElementById('exportExcelBtn').addEventListener('click', ()=>{
   status.textContent = '...';
   incarcaXLSX().then(()=>{
     try{
-      const yfEl = document.getElementById('exportYearFrom'), ytEl = document.getElementById('exportYearTo');
-      const yearFrom = yfEl.value ? Number(yfEl.value) : null;
-      const yearTo = ytEl.value ? Number(ytEl.value) : null;
-      const donorSel = document.getElementById('exportDonorSelect');
-      const donorSet = new Set([...donorSel.selectedOptions].map(o=>o.value));
+      // aceleași filtre ca previzualizarea (an, donator, beneficiar, implementator)
+      const filtre = exportCurrentFilters();
 
       const isIati = exportSource === 'iati';
       if(isIati && !IATI_ACTIVITIES.length){
@@ -9189,8 +9360,8 @@ document.getElementById('exportExcelBtn').addEventListener('click', ()=>{
         return;
       }
       const rows = isIati
-        ? buildIatiExportRows({yearFrom, yearTo, donorSet})
-        : buildExportRows({yearFrom, yearTo, donorSet});
+        ? buildIatiExportRows(filtre)
+        : buildExportRows(filtre);
       if(rows.length===0){
         status.textContent = en ? 'No records match these filters.' : 'Nicio înregistrare nu corespunde acestor filtre.';
         return;
@@ -9300,6 +9471,10 @@ Object.assign(I18N.ro, {
  "exportDonorLbl": "Donator (gol = toți)",
  "exportClearBtn": "Resetează filtrele",
  "exportDonorSearchPh": "Caută donator...",
+ "exportBenefLbl": "Beneficiar (gol = toți)",
+ "exportBenefSearchPh": "Caută beneficiar...",
+ "exportImplLbl": "Implementator (gol = toți)",
+ "exportImplSearchPh": "Caută implementator...",
  "iatiNavBtn": "Verificare IATI d-portal →",
  "dportalNavBtn": "Dashboard IATI d-portal →",
  "iatiCheckTitle": "Verificare încrucișată cu IATI d-portal",
@@ -9478,6 +9653,10 @@ Object.assign(I18N.en, {
  "exportDonorLbl": "Donor (empty = all)",
  "exportClearBtn": "Reset filters",
  "exportDonorSearchPh": "Search donor...",
+ "exportBenefLbl": "Beneficiary (empty = all)",
+ "exportBenefSearchPh": "Search beneficiary...",
+ "exportImplLbl": "Implementer (empty = all)",
+ "exportImplSearchPh": "Search implementer...",
  "iatiNavBtn": "IATI d-portal check →",
  "dportalNavBtn": "IATI d-portal dashboard →",
  "iatiCheckTitle": "Cross-check with IATI d-portal",
