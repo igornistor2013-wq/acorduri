@@ -983,18 +983,32 @@ De citit cu grijă:
 
 ## Pagina Export — filtrele (noiembrie 2026)
 
-Proiectele AMP se pot filtra după ani, **donator**, **beneficiar** și **implementator**. Fiecare listă are căutarea
-ei (fără diacritice și după inițiale: „PNUD”, „BERD”, „OIM”, „UNDP”); gol = toți. În aceeași listă ajunge unul dintre
-cei aleși, iar listele se combină între ele (donator ȘI beneficiar ȘI implementator). Beneficiarii sunt cei din AMP,
-fără înlocuitorii pe care tabloul principal îi pune proiectelor fără beneficiar („X (implementator)”, „Nespecificat”);
-implementatorii sunt ținuți ca listă în `implementatori` (șirul `implementatoare` nu se poate despărți înapoi: un nume
-din arhivă conține chiar „ / ”). IATI nu are aceste câmpuri, deci la sursa IATI casetele lor se ascund.
+Proiectele AMP se pot filtra după ani, **donator**, **beneficiar** și **implementator**. Fiecare listă e o casetă cu
+**bife** (se bifează oricâte, fără Ctrl+clic), cu căutarea ei (fără diacritice și după inițiale: „PNUD”, „BERD”, „OIM”,
+„UNDP”) și cu numărul de proiecte lângă fiecare nume; gol = toți. Când cauți, „bifează toate rezultatele (N)” le bifează
+pe toate cele găsite (de pildă toate primăriile). O bifă nu mută lista de sub mouse; cele bifate urcă sus la următoarea
+căutare. În aceeași listă ajunge unul dintre cei bifați, iar listele se combină între ele (donator ȘI beneficiar ȘI
+implementator). IATI nu are beneficiari și implementatori, deci la sursa IATI casetele lor se ascund.
 
-Ce ai ales stă în `exportAlese` (pe sursă și pe listă), nu în `<select>`: înainte, căutarea rescria opțiunile și
-pierdea fără urmă donatorii aleși care nu se potriveau cu textul, iar „Resetează filtrele” nu-i golea. Sub fiecare
-listă se vede câți sunt aleși, care, și „golește”. Previzualizarea și butonul Excel citesc aceleași filtre
-(`exportCurrentFilters`). `initExportFilters` rulează la fiecare reîncărcare a datelor; ascultătorii se pun o singură
-dată, iar anii aleși rămân și la schimbarea limbii.
+**Fără dubluri.** O instituție apare o singură dată, chiar dacă AMP o scrie în mai multe feluri: `exportCheieOrg` lasă
+deoparte, pe lângă diacritice și majuscule (pe care le unea deja `canonicalOrg`), ghilimelele, punctuația, forma juridică
+din față (A.O., Asociația Obștească, IP, IMSP) și „al RM” / „al Republicii Moldova” de la sfârșit. În arhivă asta unește
+10 perechi („A.O. Inițiativa Pozitivă” / „Asociația Obștească Inițiativa Pozitivă”, „Ministerul sanatatii … al RM” /
+„Ministerul Sănătății, Muncii și Protecției Sociale”…). Denumirea afișată e cea mai îngrijită; celelalte apar în
+indiciul de pe rând („Scris și: …”), iar bifa le prinde pe toate. Instituțiile redenumite rămân separate (Ministerul
+Sănătății ≠ Ministerul Sănătății, Muncii și Protecției Sociale). În engleză, dicționarul AMP traduce uneori două
+instituții diferite la fel („Curtea Supremă de Justiție” și „Ministerul Justiției” → „Ministry of Justice”); acolo
+eticheta primește și denumirea românească. În fișier, coloanele „Beneficiari” și „Organizația implementatoare” folosesc
+aceeași denumire pe instituție, iar „Beneficiari” are doar beneficiarii din AMP: tabloul principal pune
+„X (implementator)” sau „Nespecificat” când AMP nu numește beneficiari, iar în export implementatorul apărea astfel de
+două ori (108 proiecte în arhivă). Implementatorii sunt ținuți ca listă în `implementatori` (șirul `implementatoare` nu se
+poate despărți înapoi: un nume din arhivă conține chiar „ / ”).
+
+Ce ai bifat stă în `exportAlese` (pe sursă și pe listă; la beneficiari și implementatori, cheia instituției), nu în pagină:
+căutarea rescrie lista fără să piardă nimic (înainte, donatorii aleși care nu se potriveau cu textul se pierdeau fără
+urmă, iar „Resetează filtrele” nu-i golea). Sub fiecare listă se vede câți sunt bifați, care, și „golește”.
+Previzualizarea și butonul Excel citesc aceleași filtre (`exportCurrentFilters`). `initExportFilters` rulează la fiecare
+reîncărcare a datelor; ascultătorii se pun o singură dată, iar anii aleși rămân și la schimbarea limbii.
 
 **Fișierul Excel** e stilizat, ca exporturile panourilor și ale registrelor (`exportSpecStilizat` în `index.html`,
 scris de `xlsx-stil.js`, pe care îl încarcă `unelte.js`): titlu, rândul de context (sursa, filtrele active, câte proiecte,
