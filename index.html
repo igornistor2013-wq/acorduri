@@ -5130,7 +5130,12 @@ function inAfaraAnilorXlsx(ev){
   const en = currentLang === 'en', lista = inAfaraAnilor();
   const cols = en ? ['AMP ID', 'Project', 'Donor', 'Disbursements outside the report years', 'Commitments outside the report years', 'Total disbursements', 'Total commitments', 'Start date', 'End date']
                   : ['AMP ID', 'Proiect', 'Donator', 'Debursări în afara anilor raportului', 'Angajamente în afara anilor raportului', 'Debursări în total', 'Angajamente în total', 'Data începerii', 'Data finalizării'];
-  const dd = v => { const d = v ? parseDataRo(v) : null; return d ? fmtData(d) : ''; };    // „31/12/2024" → „31.12.2024"
+  // „31/12/2024" → „31.12.2024". Fără parseDataRo/fmtData: acelea sunt definite în blocul închis al
+  // „Analizelor avansate" și nu se văd de aici — butonul se oprea la fiecare clic și nu descărca nimic.
+  const dd = v => {
+    const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(v || '').trim());
+    return m ? m[1].padStart(2, '0') + '.' + m[2].padStart(2, '0') + '.' + m[3] : '';
+  };
   const rows = lista.map(o => {
     const dt = REAL_DATES_LOOKUP[o.id] || {};
     return [o.id, projectLabel(o.p), o.p.donator || (o.p.donatori || []).join(', '), Math.round(o.deb), Math.round(o.ang), Math.round(o.p.deb || 0), Math.round(o.p.ang || 0), dd(dt.s), dd(dt.e)];
