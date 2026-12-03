@@ -1168,14 +1168,14 @@
   /* Totalurile pe tipuri de finanțare, în euro.
 
      Cursuri orientative, unități pentru 1 EUR: cursurile de referință ale Băncii
-     Centrale Europene din 1 decembrie 2026. DST (drepturi speciale de tragere) e calculat
-     din coșul FMI la aceleași cursuri: 1 DST = 1,2290 EUR. Marca germană are cursul
+     Centrale Europene din 2 decembrie 2026. DST (drepturi speciale de tragere) e calculat
+     din coșul FMI la aceleași cursuri: 1 DST = 1,2321 EUR. Marca germană are cursul
      fix de trecere la euro, ECU e 1:1, iar leii românești vechi trec prin leul nou
      (1 RON = 10 000 ROL). Toate sumele, și cele din anii '90, sunt trecute la cursul
      de azi: e un ordin de mărime, nu valoarea de la semnare. */
-  var CURS_DATA = '1 decembrie 2026';
-  var PER_EUR = { EUR: 1, USD: 1.0907, JPY: 174.37, CHF: 0.9193, SEK: 11.196, CAD: 1.555, DKK: 7.4737,
-                  GBP: 0.83543, PLN: 4.4425, RON: 5.343, CNY: 7.2691, CZK: 24.357, DEM: 1.95583, ECU: 1, ROL: 53430, DST: 0.81366 };
+  var CURS_DATA = '2 decembrie 2026';
+  var PER_EUR = { EUR: 1, USD: 1.0856, JPY: 175.17, CHF: 0.9223, SEK: 11.228, CAD: 1.5477, DKK: 7.4734,
+                  GBP: 0.83385, PLN: 4.4228, RON: 5.3379, CNY: 7.2306, CZK: 24.337, DEM: 1.95583, ECU: 1, ROL: 53379, DST: 0.81159 };
   var ORDINE_TIP = ['Grant', 'Împrumut', 'Asistență tehnică', 'Asistență financiară'];
   function sumaAfisata(g){ return g.sumaA || g.suma || g.sumaT || g.sumaG || null; }
 
