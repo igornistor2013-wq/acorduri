@@ -4566,6 +4566,54 @@
       "editie_id": "3388",
       "suport": false,
       "url": "https://monitorul.gov.md/ro/monitor/3388"
+    },
+    "nr. 873-X, 30 noiembrie 2026|3391": {
+      "act": "nr. 873-X, 30 noiembrie 2026",
+      "titlu": "Decret privind promulgarea Legii pentru ratificarea Acordului-cadru de împrumut dintre Republica Moldova și Banca de Dezvoltare a Consiliului Europei „Modernizarea instituțiilor de învățământ profesional tehnic”",
+      "categorie": "Împrumut",
+      "partener": "CEB",
+      "semnat": "",
+      "editie": "614-620",
+      "data_editie": "03.12.2026",
+      "editie_id": "3391",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3391"
+    },
+    "nr. 279, 26 noiembrie 2026|3391": {
+      "act": "nr. 279, 26 noiembrie 2026",
+      "titlu": "Lege pentru ratificarea Acordului-cadru de împrumut dintre Republica Moldova și Banca de Dezvoltare a Consiliului Europei „Modernizarea instituțiilor de învățământ profesional tehnic”",
+      "categorie": "Împrumut",
+      "partener": "CEB",
+      "semnat": "",
+      "editie": "614-620",
+      "data_editie": "03.12.2026",
+      "editie_id": "3391",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3391"
+    },
+    "nr. 670, 2 decembrie 2026|3391": {
+      "act": "nr. 670, 2 decembrie 2026",
+      "titlu": "Hotărâre cu privire la aprobarea proiectului de lege pentru ratificarea Acordului de împrumut dintre Republica Moldova și Banca Europeană pentru Reconstrucție și Dezvoltare privind realizarea Proiectului VI de reabilitare a drumurilor din Moldova, semnat la Chișinău la 17 septembrie 2026",
+      "categorie": "Împrumut",
+      "partener": "BERD",
+      "semnat": "17.09.2026",
+      "editie": "614-620",
+      "data_editie": "03.12.2026",
+      "editie_id": "3391",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3391"
+    },
+    "nr. 671, 2 decembrie 2026|3391": {
+      "act": "nr. 671, 2 decembrie 2026",
+      "titlu": "Hotărâre cu privire la aprobarea proiectului de lege pentru ratificarea Acordului de facilitate de credit dintre Republica Moldova și Agenția Franceză pentru Dezvoltare nr. CMD 1023 01 E „Programul pentru tranziția energetică verde”, semnat la Chișinău la 27 noiembrie 2026",
+      "categorie": "Împrumut",
+      "partener": "AFD",
+      "semnat": "27.11.2026",
+      "editie": "614-620",
+      "data_editie": "03.12.2026",
+      "editie_id": "3391",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3391"
     }
   },
   "editii_vazute": [
@@ -4645,9 +4693,11 @@
     "3387",
     "3388",
     "3389",
-    "3390"
+    "3390",
+    "3391",
+    "3392"
   ],
-  "ultima_rulare": "02.12.2026 03:34",
+  "ultima_rulare": "03.12.2026 08:32",
   "editii_lipsa": [],
   "editii_esuate": {
     "3333": 5,
