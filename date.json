@@ -4674,6 +4674,30 @@
       "editie_id": "3399",
       "suport": false,
       "url": "https://monitorul.gov.md/ro/monitor/3399"
+    },
+    "nr. 900-X, 15 decembrie 2026|3401": {
+      "act": "nr. 900-X, 15 decembrie 2026",
+      "titlu": "Decret privind promulgarea Legii pentru ratificarea Acordului de împrumut dintre Republica Moldova și Banca Europeană pentru Reconstrucție și Dezvoltare pentru realizarea Proiectului „Moldova – Proiect de alimentare durabilă cu apă (irigații)”",
+      "categorie": "Împrumut",
+      "partener": "BERD",
+      "semnat": "",
+      "editie": "653-655",
+      "data_editie": "18.12.2026",
+      "editie_id": "3401",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3401"
+    },
+    "nr. 285, 10 decembrie 2026|3401": {
+      "act": "nr. 285, 10 decembrie 2026",
+      "titlu": "Lege pentru ratificarea Acordului de împrumut dintre Republica Moldova și Banca Europeană pentru Reconstrucție și Dezvoltare pentru realizarea Proiectului „Moldova – Proiect de alimentare durabilă cu apă (irigații)”",
+      "categorie": "Împrumut",
+      "partener": "BERD",
+      "semnat": "",
+      "editie": "653-655",
+      "data_editie": "18.12.2026",
+      "editie_id": "3401",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3401"
     }
   },
   "editii_vazute": [
@@ -4763,9 +4787,11 @@
     "3397",
     "3398",
     "3399",
-    "3400"
+    "3400",
+    "3401",
+    "3402"
   ],
-  "ultima_rulare": "17.12.2026 14:35",
+  "ultima_rulare": "18.12.2026 14:11",
   "editii_lipsa": [],
   "editii_esuate": {
     "3333": 5,
