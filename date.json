@@ -4698,6 +4698,54 @@
       "editie_id": "3401",
       "suport": false,
       "url": "https://monitorul.gov.md/ro/monitor/3401"
+    },
+    "nr. 906-X, 17 decembrie 2026|3403": {
+      "act": "nr. 906-X, 17 decembrie 2026",
+      "titlu": "Decret cu privire la promulgarea Legii pentru ratificarea Acordului de împrumut dintre Republica Moldova și Banca Europeană pentru Reconstrucție și Dezvoltare privind realizarea Proiectului VI de reabilitare a drumurilor din Moldova",
+      "categorie": "Împrumut",
+      "partener": "BERD",
+      "semnat": "",
+      "editie": "658-661",
+      "data_editie": "22.12.2026",
+      "editie_id": "3403",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3403"
+    },
+    "nr. 290, 10 decembrie 2026|3403": {
+      "act": "nr. 290, 10 decembrie 2026",
+      "titlu": "Lege pentru ratificarea Acordului de împrumut dintre Republica Moldova și Banca Europeană pentru Reconstrucție și Dezvoltare privind realizarea Proiectului VI de reabilitare a drumurilor din Moldova",
+      "categorie": "Împrumut",
+      "partener": "BERD",
+      "semnat": "",
+      "editie": "658-661",
+      "data_editie": "22.12.2026",
+      "editie_id": "3403",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3403"
+    },
+    "nr. 908-X, 17 decembrie 2026|3403": {
+      "act": "nr. 908-X, 17 decembrie 2026",
+      "titlu": "Decret pentru promulgarea Legii cu privire la ratificarea Amendamentului nr. 3 la Acordul-cadru de împrumut dintre Republica Moldova și Banca de Dezvoltare a Consiliului Europei pentru realizarea Proiectului de construcție a penitenciarului din Chișinău",
+      "categorie": "Împrumut",
+      "partener": "CEB",
+      "semnat": "",
+      "editie": "658-661",
+      "data_editie": "22.12.2026",
+      "editie_id": "3403",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3403"
+    },
+    "nr. 296, 11 decembrie 2026|3403": {
+      "act": "nr. 296, 11 decembrie 2026",
+      "titlu": "Lege cu privire la ratificarea Amendamentului nr. 3 la Acordul-cadru de împrumut dintre Republica Moldova și Banca de Dezvoltare a Consiliului Europei pentru realizarea Proiectului de construcție a penitenciarului din Chișinău",
+      "categorie": "Împrumut",
+      "partener": "CEB",
+      "semnat": "",
+      "editie": "658-661",
+      "data_editie": "22.12.2026",
+      "editie_id": "3403",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3403"
     }
   },
   "editii_vazute": [
@@ -4789,9 +4837,10 @@
     "3399",
     "3400",
     "3401",
-    "3402"
+    "3402",
+    "3403"
   ],
-  "ultima_rulare": "21.12.2026 16:32",
+  "ultima_rulare": "22.12.2026 15:40",
   "editii_lipsa": [],
   "editii_esuate": {
     "3333": 5,
