@@ -4782,6 +4782,54 @@
       "editie_id": "3404",
       "suport": false,
       "url": "https://monitorul.gov.md/ro/monitor/3404"
+    },
+    "nr. 727, 23 decembrie 2026|3406": {
+      "act": "nr. 727, 23 decembrie 2026",
+      "titlu": "Hotărâre cu privire la aprobarea proiectului de lege pentru ratificarea Acordului de împrumut dintre Guvernul Republicii Moldova și Agenția Japoneză pentru Cooperare Internațională pentru realizarea Proiectului „Modernizarea tehnicii și echipamentelor agricole (etapa a II-a)”, semnat la Tokyo la 17 noiembrie 2026",
+      "categorie": "Împrumut",
+      "partener": "JICA",
+      "semnat": "17.11.2026",
+      "editie": "667-670",
+      "data_editie": "24.12.2026",
+      "editie_id": "3406",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3406"
+    },
+    "nr. 728, 23 decembrie 2026|3406": {
+      "act": "nr. 728, 23 decembrie 2026",
+      "titlu": "Hotărâre cu privire la aprobarea proiectului de lege pentru ratificarea Acordului, întocmit prin schimb de note, dintre Guvernul Republicii Moldova și Guvernul Japoniei privind acordarea unui împrumut pentru realizarea Proiectului „Modernizarea tehnicii și echipamentelor agricole (etapa a II-a)”, semnat la Chișinău la 9 noiembrie 2026",
+      "categorie": "Împrumut",
+      "partener": "Japonia",
+      "semnat": "09.11.2026",
+      "editie": "667-670",
+      "data_editie": "24.12.2026",
+      "editie_id": "3406",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3406"
+    },
+    "nr. 742, 23 decembrie 2026|3406": {
+      "act": "nr. 742, 23 decembrie 2026",
+      "titlu": "Hotărâre cu privire la aprobarea Amendamentului nr. 1 la Acordul de grant dintre Instituția Publică Organizația pentru Dezvoltarea Antreprenoriatului și Agenția de Cooperare Internațională a Germaniei (GIZ) pentru implementarea Proiectului „Întreprinderi și comune puternice pentru Moldova”, semnat la 30 septembrie 2026",
+      "categorie": "Grant",
+      "partener": "GIZ",
+      "semnat": "30.09.2026",
+      "editie": "667-670",
+      "data_editie": "24.12.2026",
+      "editie_id": "3406",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3406"
+    },
+    "nr. 744, 23 decembrie 2026|3406": {
+      "act": "nr. 744, 23 decembrie 2026",
+      "titlu": "Hotărâre cu privire la inițierea negocierilor și aprobarea semnării Amendamentului nr. 3 la Contractul de finanțare dintre Republica Moldova și Banca Europeană de Investiții privind implementarea Proiectului „Deșeuri solide în Republica Moldova”, semnat la 18 octombrie 2019",
+      "categorie": "Împrumut",
+      "partener": "BEI",
+      "semnat": "18.10.2019",
+      "editie": "667-670",
+      "data_editie": "24.12.2026",
+      "editie_id": "3406",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3406"
     }
   },
   "editii_vazute": [
@@ -4876,9 +4924,10 @@
     "3402",
     "3403",
     "3404",
-    "3405"
+    "3405",
+    "3406"
   ],
-  "ultima_rulare": "23.12.2026 15:18",
+  "ultima_rulare": "24.12.2026 15:27",
   "editii_lipsa": [],
   "editii_esuate": {
     "3333": 5,
