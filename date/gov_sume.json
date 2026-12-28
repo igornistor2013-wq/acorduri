@@ -1,5 +1,5 @@
 {
-"actualizat": "2026-11-24 19:05",
+"actualizat": "2026-12-28 18:10",
 "istoric_complet": true,
 "puncte": {
 "1/MDED/2026": {
@@ -43,6 +43,38 @@
 ],
 "titlu": "Hotărâre cu privire la aprobarea semnării Amendamentului nr. 2 la Memorandumul de înțelegere dintre Ministerul Muncii și Protecției Sociale al Republicii Moldova, Ministerul Muncii și Aspectelor Sociale al Republicii Cehe și Agenția Cehă pentru Dezvoltare privind implementarea Proiectului „Sprijin pentru implementarea reformei RESTART în Republica Moldova” în cadrul cooperării pentru dezvoltare dintre Republica Cehă și Republica Moldova, semnat la 15 octombrie 2025"
 },
+"1019/MF/2026": {
+"categorie": "Împrumut",
+"data": "2026-12-28",
+"partener": "BEI",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-12/NU-1019-MF-2026.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-28-decembrie-2026-ora-900",
+"sume": [
+{
+"f": "…tat. Totodată, impactul bugetar estimativ din acordarea scutirii de TVA asumat prin aprobarea Legii este de aproximativ 16,5 milioane euro. Acordarea facilităților fiscale și vamale respective va of…",
+"s": 3,
+"v": 16500000,
+"val": "EUR"
+}
+],
+"titlu": "Hotărâre pentru aprobarea Regulamentului cu privire la acordarea facilităților fiscale și vamale la importul și/sau livrările de mărfuri și/sau servicii destinate implementării Contractului de finanţare dintre Republica Moldova şi Banca Europeană de Investiţii pentru realizarea proiectului „Reabilitarea şi modernizarea şcolilor din Moldova”"
+},
+"1020/MF/2026": {
+"categorie": "Împrumut",
+"data": "2026-12-28",
+"partener": "CEB",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-12/NU-1020-MF-2026.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-28-decembrie-2026-ora-900",
+"sume": [
+{
+"f": "…impactul bugetar estimativ din acordarea scutirii de TVA, asumat prin aprobarea Legii nr. 199/2026, este de aproximativ 6 mln. Euro. Acordarea facilităților fiscale și vamale respective va of…",
+"s": 3,
+"v": 6000000,
+"val": "EUR"
+}
+],
+"titlu": "Hotărâre pentru aprobarea Regulamentului cu privire la acordarea facilităților fiscale și vamale la importul și/sau livrările de mărfuri și/sau servicii destinate implementării Acordului-cadru de împrumut dintre Banca de Dezvoltare a Consiliului Europei și Republica Moldova „Modernizarea școlilor (facilitatea de finanțare publică)”"
+},
 "1039/MC/MAE/2025": {
 "categorie": "Asistență tehnică",
 "data": "2026-01-14",
@@ -73,6 +105,34 @@
 "sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-18-noiembrie-2026-ora-1000",
 "sume": [],
 "titlu": "Hotărâre cu privire la aprobarea semnării Acordului de grant dintre Republica Moldova și Banca Internațională pentru Reconstrucție și Dezvoltare în vederea implementării proiectului „Mecanismul de Eficiență Energetică Revolving din Moldova (MEERM)”"
+},
+"1052/MIDR/2026": {
+"categorie": "Împrumut",
+"data": "2026-12-02",
+"partener": "BERD",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-11/NU-1052-MIDR-2026.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-2-decembrie-2026-ora-1000",
+"sume": [
+{
+"f": "…gajamentele financiare: Acordul de împrumut prevede atragerea resurselor financiare de la creditor în valoare totală de 344.000.000 EUR, structurate în două tranșe distincte, în scopul realizării…",
+"s": 9,
+"v": 344000000,
+"val": "EUR"
+},
+{
+"f": "…rei sute patruzeci și patru milioane de euro (EUR 344.000.000), structurat în două tranșe distincte (Tranșa 1 – până la 175.000.000 EUR și Tranșa 2 – până la 169.000.000 EUR), în scopul asigurări…",
+"s": 6,
+"v": 175000000,
+"val": "EUR"
+},
+{
+"f": "…e euro (EUR 344.000.000), structurat în două tranșe distincte (Tranșa 1 – până la 175.000.000 EUR și Tranșa 2 – până la 169.000.000 EUR), în scopul asigurării finanțării necesare pentru reabilita…",
+"s": 6,
+"v": 169000000,
+"val": "EUR"
+}
+],
+"titlu": "Hotărâre cu privire la aprobarea proiectului de lege pentru ratificarea Acordului de împrumut dintre Republica Moldova și Banca Europeană pentru Reconstrucție și Dezvoltare privind realizarea Proiectului VI de reabilitare a drumurilor din Moldova, semnat la Chișinău la 17 septembrie 2026"
 },
 "1070/MEn/2024": {
 "categorie": "Împrumut",
@@ -168,6 +228,38 @@
 ],
 "titlu": "Hotărâre cu privire la aprobarea proiectului de lege pentru ratificarea Acordului de grant dintre Republica Moldova, Întreprinderea de Stat „Moldelectrica” și Banca Europeană pentru Reconstrucție și Dezvoltare pentru realizarea proiectului „Interconectarea rețelelor de energie electrică dintre Republica Moldova și România, Faza II”, semnat la Chișinău la 6 februarie 2025"
 },
+"1110/MM/2026": {
+"categorie": "Împrumut",
+"data": "2026-12-23",
+"modificare": true,
+"partener": "BEI",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-12/NU-1110-MM-2026.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-23-decembrie-2026-ora-1000",
+"sume": [],
+"titlu": "Hotărâre cu privire la inițierea negocierilor și aprobarea semnării Amendamentului nr. 3 la Contractul de finanțare dintre Republica Moldova și Banca Europeană de Investiții privind implementarea Proiectului „Deșeuri solide în Republica Moldova”, semnat la 18 octombrie 2019"
+},
+"1112/MEn/2026": {
+"categorie": "Împrumut",
+"data": "2026-12-14",
+"partener": "BIRD",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-12/NU-1112-MEn-2026.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-14-decembrie-2026-ora-930",
+"sume": [
+{
+"f": "…(în continuare – Acord) dintre Republica Moldova și Banca Internațională pentru Reconstrucție și Dezvoltare în sumă de 44,1 mil. EUR. Acordul constituie un contract interstatal. Acordul este c…",
+"s": 9,
+"v": 44100000,
+"val": "EUR"
+},
+{
+"f": "…mut în sumă de 44,1 mil. EUR. Totodată, finanțarea proiectului va fi completată printr-o componentă de grant în sumă de 2,0 milioane USD, acordată în cadrul Programului M-GROW, în baza unui acord…",
+"s": 9,
+"v": 2000000,
+"val": "USD"
+}
+],
+"titlu": "Hotărâre cu privire la aprobarea semnării Acordului de împrumut dintre Republica Moldova și Banca Internațională pentru Reconstrucție și Dezvoltare în vederea implementării proiectului „Mecanismul de eficiență energetică Revolving din Moldova (MEERM)”"
+},
 "1118/MIDR/MAE/2024": {
 "categorie": "Împrumut",
 "data": "2025-03-05",
@@ -222,6 +314,109 @@
 ],
 "titlu": "Hotărâre cu privire la aprobarea proiectului de lege pentru ratificarea Acordului de împrumut dintre Republica Moldova și Banca Internațională pentru Reconstrucție și Dezvoltare în vederea realizării Proiectului de susținere a managementului riscurilor de dezastre și rezilienței a Republicii Moldova"
 },
+"1144/MF/2026": {
+"categorie": "Împrumut",
+"data": "2026-12-02",
+"partener": "AFD",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-11/NU-1144-MF-2026_0.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-2-decembrie-2026-ora-1000",
+"sume": [
+{
+"f": "…ar: Acordul de facilitate de credit cu Agenția Franceză pentru Dezvoltare prevede contractarea unui împrumut în sumă de 75,0 mil. euro. Maturitatea împrumutului este de 12 ani, inclusiv perioada…",
+"s": 9,
+"v": 75000000,
+"val": "EUR"
+},
+{
+"f": "…nei finanțări paralele de către Bank Gospodarstwa Krajowego (BGK), în valoare de douăzeci și cinci de milioane de euro (EUR 25 000 000). Acordarea acestei finanțări va depinde exclusiv de parcur…",
+"s": 6,
+"v": 25000000,
+"val": "EUR"
+},
+{
+"f": "…e. (b) Rata dobânzii fixă Atâta timp cât suma unei Trageri solicitate este egală sau mai mare de trei milioane de euro (3.000.000 EUR), Împrumutatul poate alege o rată a dobânzii fixă pentru ac…",
+"s": 3,
+"v": 3000000,
+"val": "EUR"
+}
+],
+"titlu": "Hotărâre cu privire la aprobarea proiectului de lege pentru ratificarea Acordului de facilitate de credit dintre Republica Moldova și Agenția Franceză pentru Dezvoltare nr. CMD 1023 01 E „Programul pentru tranziția energetică verde”, semnat la 27 noiembrie 2026"
+},
+"1146/MAIA/MAE/2026": {
+"categorie": "Împrumut",
+"data": "2026-12-23",
+"partener": "JICA",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-12/NU-1146-MAIA-2026_0.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-23-decembrie-2026-ora-1000",
+"sume": [
+{
+"f": "…ul și scopul contractului Obiectul Acordului îl constituie acordarea unui împrumut de stat extern în valoare de până la 8 678 000 000 yeni japonezi (JPY), destinat realizării Proiectului „Modernizarea tehnic…",
+"s": 6,
+"v": 8678000000,
+"val": "JPY"
+},
+{
+"f": "…ițiile generale, Împrumutatul va achita un comision inițial de 0,2% din valoarea totală a împrumutului, care constituie 17 356 000 JPY. Ministerul Finanțelor va recredita ADMA integral mijloacel…",
+"s": 6,
+"v": 17356000,
+"val": "JPY"
+},
+{
+"f": "…ă pentru tehnică și echipamente agricole este planificată pentru anii 2027–2029, în șase tranșe, cu o valoare totală de 6 350 milioane JPY. Serviciile de consultanță sunt planificate pentru perioada…",
+"s": 6,
+"v": 6350000000,
+"val": "JPY"
+}
+],
+"titlu": "Hotărâre cu privire la aprobarea proiectului de lege pentru ratificarea Acordului de împrumut dintre Guvernul Republicii Moldova și Agenția Japoneză pentru Cooperare Internațională pentru realizarea Proiectului „Modernizarea tehnicii și echipamentelor agricole (etapa a II-a)”, semnat la Tokyo la 17 noiembrie 2026"
+},
+"1149/MAIA/2026": {
+"categorie": "Împrumut",
+"data": "2026-12-23",
+"partener": "Japonia",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-12/NU-1149-MAIA-2026.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-23-decembrie-2026-ora-1000",
+"sume": [
+{
+"f": "…niei de a acorda Guvernului Republicii Moldova, prin intermediul JICA, un împrumut de stat extern în valoare de până la 8 678 000 000 yeni japonezi pentru realizarea Proiectului „Modernizarea tehnicii și ech…",
+"s": 6,
+"v": 8678000000,
+"val": "JPY"
+},
+{
+"f": "…lui MAME. Un mecanism juridic similar a fost utilizat în anul 2023 pentru acordarea unui împrumut în valoare de până la 13,5 miliarde yeni japonezi, destinat politicilor de dezvoltare întru redresarea econom…",
+"s": 6,
+"v": 13500000000,
+"val": "JPY"
+},
+{
+"f": "…a 29 iunie 2020, în baza căruia a fost încheiat Acordul de împrumut nr. MDA-P2 din 30 iunie 2020, în valoare de până la 2 059 000 000 yeni japonezi, pentru realizarea primei etape a Proiectului MAME. Un meca…",
+"s": 4,
+"v": 2059000000,
+"val": "JPY"
+}
+],
+"titlu": "Hotărâre cu privire la aprobarea proiectului de lege pentru ratificarea Acordului, întocmit prin schimb de note, dintre Guvernul Republicii Moldova și Guvernul Japoniei privind acordarea unui împrumut pentru realizarea proiectului „Modernizarea tehnicii și echipamentelor agricole (etapa a II-a)”, semnat la Chișinău la 9 noiembrie 2026"
+},
+"1171/CS/2026": {
+"categorie": "Grant",
+"data": "2026-12-14",
+"modificare": true,
+"partener": "UE",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-12/NU-1171-CS-MAE-2026_0.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-14-decembrie-2026-ora-930",
+"sume": [],
+"titlu": "Hotărâre cu privire la inițierea negocierilor și aprobarea semnării Amendamentului nr. 2 la Acordul de finanțare dintre Guvernul Republicii Moldova și Comisia Europeană privind Contractul de performanță pentru reforma sectorială, semnat la Chișinău la 31 ianuarie 2025"
+},
+"1190/CS/MAE/2026": {
+"categorie": "Grant",
+"data": "2026-12-14",
+"partener": "UE",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-12/NU-1190-CS-2026_0.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-14-decembrie-2026-ora-930",
+"sume": [],
+"titlu": "Hotărâre cu privire la aprobarea semnării Acordului de delegare dintre Republica Moldova și Comisia Europeană pentru implementarea Deciziei Comisiei de punere în aplicare C(2026) 8170 din 11 noiembrie 2026 de acordare a unei contribuții financiare din Fondul de Solidaritate al Uniunii Europene pentru finanțarea operațiunilor de urgență și de redresare în urma inundațiilor din Republica Moldova din septembrie 2024"
+},
 "120/MMPS/2026": {
 "categorie": "Grant",
 "data": "2026-02-25",
@@ -230,6 +425,15 @@
 "sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-25-februarie-2026-ora-1000",
 "sume": [],
 "titlu": "Hotărâre cu privire la aprobarea semnării Acordului pentru proiectul de cooperare și finanțare dintre Federația Internațională a Societăților de Cruce Roșie și Semilună Roșie (FICR) și Ministerul Muncii și Protecției Sociale al Republicii Moldova privind Proiectul „Sprijin pentru funcționarea centrelor de plasament temporar pentru refugiați și acordarea asistenței în sezonul rece în Republica Moldova”"
+},
+"1219/MIDR/2026": {
+"categorie": "Împrumut",
+"data": "2026-12-23",
+"partener": "BEI",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-12/NU-1219-MIDR-2026.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-23-decembrie-2026-ora-1000",
+"sume": [],
+"titlu": "Hotărâre Hotărârea Guvernului cu privire la inițierea negocierilor și aprobarea semnării Contractului de finanțare dintre Republica Moldova, S.A. „Administrația Națională a Drumurilor” și Banca Europeană de Investiții pentru realizarea Proiectului „Moldova drumuri V”"
 },
 "129/MEn/2025": {
 "categorie": "Împrumut",
@@ -930,6 +1134,34 @@
 }
 ],
 "titlu": "Lege privind scutirea de unele taxe și impozite la importul de mărfuri și/sau servicii destinate implementării Acordului-cadru de împrumut dintre Banca de Dezvoltare a Consiliului Europei și Republica Moldova „Modernizarea școlilor (facilitatea de finanțare publică)”"
+},
+"448/MF/CNPF/2026": {
+"categorie": "Împrumut",
+"data": "2026-12-16",
+"partener": "",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-12/NU-448-MF-CNPF-2026.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-16-decembrie-2026-ora-1000",
+"sume": [
+{
+"f": "…er individual nu este aferentă unui contract de credit încheiat, nivelul de bază al amenzii se stabilește în cuantum de 10 000 de lei. Articolul 53. Prescripția răspunderii administrative (1) P…",
+"s": 6,
+"v": 10000,
+"val": "MDL"
+},
+{
+"f": "…undere civilă profesională sau a garanției comparabile pe care intermediarii de credite trebuie să o dețină este: a) de 460 000 EUR pentru fiecare solicitare de daune individuală; b) în total…",
+"s": 2,
+"v": 460000,
+"val": "EUR"
+},
+{
+"f": "…rii de credite trebuie să o dețină este: a) de 460 000 EUR pentru fiecare solicitare de daune individuală; b) în total, 750 000 EUR pe an calendaristic pentru toate solicitările de daune. Det…",
+"s": 2,
+"v": 750000,
+"val": "EUR"
+}
+],
+"titlu": "Lege privind contractele de credit oferite consumatorilor pentru bunuri imobile rezidențiale"
 },
 "45/MEn/2025": {
 "categorie": "Împrumut",
@@ -1854,6 +2086,35 @@
 "sume": [],
 "titlu": "Hotărâre cu privire la inițierea negocierilor și aprobarea semnării Amendamentului nr. 1 la Acordul de împrumut dintre Republica Moldova și Banca Europeană pentru Reconstrucție și Dezvoltare în vederea realizării Proiectului „Deșeuri solide în Republica Moldova”, semnat la Chișinău la 4 ianuarie 2023"
 },
+"978/MDED/2026": {
+"categorie": "Grant",
+"data": "2026-12-23",
+"modificare": true,
+"partener": "GIZ",
+"pdf": "https://gov.md/sites/default/files/media/documents/sedinte-de-guvern/2026-12/NU-978-MDED-2026.pdf",
+"sedinta": "https://gov.md/ro/sedinte-de-guvern/sedinta-guvernului-din-23-decembrie-2026-ora-1000",
+"sume": [
+{
+"f": "…n asigurarea accesului la educație antreprenorială pentru 2 300 de persoane, oferind asistență financiară în valoare de 13 milioane EUR unui număr de 596 de întreprinderi, extinzând garanțiile la…",
+"s": 9,
+"v": 13000000,
+"val": "EUR"
+},
+{
+"f": "…ceste circumstanțe, pentru a preveni riscul de întrerupere a proiectului și de nevalorificare a grantului în valoare de 1,85 milioane EUR, părțile au procedat la semnarea Amendamentului înainte de…",
+"s": 9,
+"v": 1850000,
+"val": "EUR"
+},
+{
+"f": "…n Acord, prin stabilirea sumei reținute cu titlu de garanție la 10% din valoarea grantului, în locul cuantumului fix de 185.000 de euro prevăzut inițial, fără modificarea valorii efective a acest…",
+"s": 5,
+"v": 185000,
+"val": "EUR"
+}
+],
+"titlu": "Hotărâre cu privire la aprobarea Amendamentului nr. 1 la Acordul de grant dintre Instituția Publică Organizația pentru Dezvoltarea Antreprenoriatului și Agenția de Cooperare Internațională a Germaniei (GIZ) pentru implementarea Proiectului „Întreprinderi și comune puternice pentru Moldova”, semnat la 30 septembrie 2026"
+},
 "987/MDED/2025": {
 "categorie": "Grant",
 "data": "2025-12-17",
@@ -1999,6 +2260,10 @@
 "acorduri": 0,
 "data": "2025-03-13"
 },
+"sedinta-guvernului-din-14-decembrie-2026-ora-930": {
+"acorduri": 3,
+"data": "2026-12-14"
+},
 "sedinta-guvernului-din-14-ianuarie-2026-ora-1000": {
 "acorduri": 2,
 "data": "2026-01-14"
@@ -2034,6 +2299,10 @@
 "sedinta-guvernului-din-16-aprilie-2025-ora-1000": {
 "acorduri": 3,
 "data": "2025-04-16"
+},
+"sedinta-guvernului-din-16-decembrie-2026-ora-1000": {
+"acorduri": 1,
+"data": "2026-12-16"
 },
 "sedinta-guvernului-din-16-iulie-2025-ora-1000": {
 "acorduri": 0,
@@ -2082,6 +2351,10 @@
 "sedinta-guvernului-din-19-martie-2025-ora-1000": {
 "acorduri": 0,
 "data": "2025-03-19"
+},
+"sedinta-guvernului-din-2-decembrie-2026-ora-1000": {
+"acorduri": 2,
+"data": "2026-12-02"
 },
 "sedinta-guvernului-din-2-iulie-2025-ora-1400": {
 "acorduri": 8,
@@ -2134,6 +2407,10 @@
 "sedinta-guvernului-din-23-decembrie-2025-ora-1000": {
 "acorduri": 1,
 "data": "2025-12-23"
+},
+"sedinta-guvernului-din-23-decembrie-2026-ora-1000": {
+"acorduri": 5,
+"data": "2026-12-23"
 },
 "sedinta-guvernului-din-24-iunie-2025-ora-1100": {
 "acorduri": 4,
@@ -2190,6 +2467,10 @@
 "sedinta-guvernului-din-27-mai-2026-ora-1000": {
 "acorduri": 6,
 "data": "2026-05-27"
+},
+"sedinta-guvernului-din-28-decembrie-2026-ora-900": {
+"acorduri": 2,
+"data": "2026-12-28"
 },
 "sedinta-guvernului-din-28-ianuarie-2026-ora-1000": {
 "acorduri": 0,
@@ -2294,6 +2575,10 @@
 "sedinta-guvernului-din-6-mai-2026-ora-1000": {
 "acorduri": 1,
 "data": "2026-05-06"
+},
+"sedinta-guvernului-din-7-decembrie-2026-ora-900": {
+"acorduri": 0,
+"data": "2026-12-07"
 },
 "sedinta-guvernului-din-7-mai-2025-ora-1000": {
 "acorduri": 2,
