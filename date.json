@@ -4854,6 +4854,54 @@
       "editie_id": "3410",
       "suport": false,
       "url": "https://monitorul.gov.md/ro/monitor/3410"
+    },
+    "nr. 945-X, 30 decembrie 2026|3415": {
+      "act": "nr. 945-X, 30 decembrie 2026",
+      "titlu": "Decret cu privire la promulgarea Legii pentru ratificarea Acordului de împrumut dintre Guvernul Republicii Moldova şi Agenția Japoneză pentru Cooperare Internațională pentru realizarea Proiectului „Modernizarea tehnicii şi echipamentelor agricole (etapa a II-a)”",
+      "categorie": "Împrumut",
+      "partener": "JICA",
+      "semnat": "",
+      "editie": "1-4",
+      "data_editie": "01.01.2027",
+      "editie_id": "3415",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3415"
+    },
+    "nr. 333, 29 decembrie 2026|3415": {
+      "act": "nr. 333, 29 decembrie 2026",
+      "titlu": "Lege pentru ratificarea Acordului de împrumut dintre Guvernul Republicii Moldova și Agenția Japoneză pentru Cooperare Internațională pentru realizarea Proiectului „Modernizarea tehnicii și echipamentelor agricole (etapa a II-a)”",
+      "categorie": "Împrumut",
+      "partener": "JICA",
+      "semnat": "",
+      "editie": "1-4",
+      "data_editie": "01.01.2027",
+      "editie_id": "3415",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3415"
+    },
+    "nr. 946-X, 30 decembrie 2026|3415": {
+      "act": "nr. 946-X, 30 decembrie 2026",
+      "titlu": "Decret cu privire la promulgarea Legii pentru ratificarea Acordului, întocmit prin schimb de note, dintre Guvernul Republicii Moldova și Guvernul Japoniei privind acordarea unui împrumut pentru realizarea Proiectului „Modernizarea tehnicii şi echipamentelor agricole (etapa a II-a)”",
+      "categorie": "Împrumut",
+      "partener": "Japonia",
+      "semnat": "",
+      "editie": "1-4",
+      "data_editie": "01.01.2027",
+      "editie_id": "3415",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3415"
+    },
+    "nr. 334, 29 decembrie 2026|3415": {
+      "act": "nr. 334, 29 decembrie 2026",
+      "titlu": "Lege pentru ratificarea Acordului, întocmit prin schimb de note, dintre Guvernul Republicii Moldova și Guvernul Japoniei privind acordarea unui împrumut pentru realizarea Proiectului „Modernizarea tehnicii și echipamentelor agricole (etapa a II-a)”",
+      "categorie": "Împrumut",
+      "partener": "Japonia",
+      "semnat": "",
+      "editie": "1-4",
+      "data_editie": "01.01.2027",
+      "editie_id": "3415",
+      "suport": false,
+      "url": "https://monitorul.gov.md/ro/monitor/3415"
     }
   },
   "editii_vazute": [
@@ -4957,9 +5005,11 @@
     "3411",
     "3412",
     "3413",
-    "3414"
+    "3414",
+    "3415",
+    "3416"
   ],
-  "ultima_rulare": "31.12.2026 16:01",
+  "ultima_rulare": "01.01.2027 16:41",
   "editii_lipsa": [],
   "editii_esuate": {
     "3333": 5,
